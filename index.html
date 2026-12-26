@@ -1,0 +1,166 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ánh Sáng Cuối Cùng — Kanto-X</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');:root{--ink:#edf3eb;--muted:#9caeaa;--line:#ffffff19;--lime:#d3f178;--cyan:#79e5d7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#234347,#0a1115 60%);color:var(--ink);font-family:Manrope,system-ui,sans-serif;min-height:100vh}button{font:inherit;color:inherit;cursor:pointer}#shell{width:min(1460px,100%);margin:auto;padding:23px 30px}.mast{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;gap:13px;align-items:center}.sigil{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#def18d,#5db9a8);color:#10201e;display:grid;place-items:center;font-size:23px}.brand h1{font-size:15px;letter-spacing:.16em;margin:0}.brand p{font:10px 'DM Mono';letter-spacing:.14em;color:var(--muted);margin:4px 0 0}.chapter-label{font:10px 'DM Mono';letter-spacing:.12em;color:var(--lime);border:1px solid #d3f1784c;border-radius:999px;padding:9px 13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.scene-wrap{position:relative;background:#14242a;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 26px 75px #0006}.scene-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.scene-top{position:absolute;top:17px;left:18px;right:18px;display:flex;justify-content:space-between;pointer-events:none}.location,.weather{padding:10px 13px;background:#0a1617d9;border:1px solid #ffffff1c;border-radius:11px}.location small{display:block;color:#b7c5b9;font:9px 'DM Mono';letter-spacing:.17em;margin-bottom:4px}.location strong{font-size:14px}.weather{font:9px 'DM Mono';letter-spacing:.1em}.objective{position:absolute;left:18px;bottom:17px;background:#0a1617e8;border:1px solid #ffffff24;border-radius:12px;padding:11px 14px;max-width:75%;font-size:12px}.objective b{color:var(--lime)}.objective small{display:block;color:#95aaa1;font:9px 'DM Mono';margin-bottom:4px}.toast{position:absolute;top:78px;left:50%;transform:translate(-50%,-8px);opacity:0;transition:.25s;background:#0b1618ed;border:1px solid #d3f17866;border-radius:12px;padding:10px 16px;font-size:12px;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.progress{height:3px;position:absolute;top:0;width:100%;background:#ffffff12}.progress i{display:block;height:100%;width:8%;background:var(--lime);transition:width .4s}.sidebar{display:flex;flex-direction:column;gap:12px}.panel{background:linear-gradient(135deg,#142126f2,#101a1ff2);border:1px solid var(--line);border-radius:15px;padding:15px 16px}.panel-head{display:flex;justify-content:space-between;margin-bottom:13px}.eyebrow{font:9px 'DM Mono';letter-spacing:.15em;color:var(--muted)}.survivor{font-size:11px;color:var(--lime)}.player-name{font-size:15px;font-weight:800;margin:0 0 12px}.meter{margin-top:10px}.meter-label{display:flex;justify-content:space-between;font:9px 'DM Mono';color:#bdc9c0;margin-bottom:5px}.track{height:5px;background:#ffffff14;border-radius:9px;overflow:hidden}.fill{height:100%;transition:width .3s}.health{background:linear-gradient(90deg,#ed766b,#ffb182)}.energy{background:linear-gradient(90deg,#69d8c3,#cef27f)}.party{display:flex;flex-direction:column;gap:8px}.creature{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;border:1px solid #ffffff13;border-radius:11px;padding:8px;background:#ffffff04}.creature-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:#b4dc7860;font-size:19px}.creature strong{display:block;font-size:11px}.creature small{font:9px 'DM Mono';color:#91a39c}.creature-state{font:8px 'DM Mono';color:var(--lime)}.mini-track{height:3px;background:#ffffff13;margin-top:6px}.mini-track i{display:block;height:100%;background:var(--lime)}.story{flex:1;min-height:130px}.story-feed{font-size:10px;color:#aebdb6;line-height:1.55;display:flex;flex-direction:column-reverse;gap:8px;max-height:138px;overflow:hidden}.story-feed p{margin:0;border-left:1px solid #d3f17859;padding-left:9px}.story-feed b{color:#e5edcf}.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}.controls,.actions{display:flex;align-items:center;gap:8px}.control-hint{color:#a5b2ad;font-size:10px;line-height:1.8;flex:1}.key{font:10px 'DM Mono';display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;border:1px solid #ffffff30;background:#ffffff0b;margin:0 2px}.action{border:1px solid #ffffff24;background:#ffffff08;border-radius:10px;padding:9px 11px;font-size:10px;font-weight:700;white-space:nowrap}.action:hover{background:#d3f17820;border-color:#d3f17873}.primary{background:var(--lime)!important;color:#14211a!important;border-color:var(--lime)!important}.overlay{position:fixed;z-index:5;inset:0;background:#091114cc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}.modal{width:min(490px,100%);padding:30px;background:#122126;border:1px solid #ffffff26;border-radius:20px;box-shadow:0 30px 100px #000a}.modal .kicker{font:10px 'DM Mono';letter-spacing:.19em;color:var(--lime)}.modal h2{font-size:27px;line-height:1.12;margin:12px 0}.modal p{font-size:13px;color:#b6c5bc;line-height:1.7}.modal-actions{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}.modal-actions button{border:1px solid #ffffff2b;border-radius:10px;background:#ffffff09;padding:11px 15px;font-size:12px;font-weight:700}.hidden{display:none!important}.mobile-pad{display:none}
+@media(max-width:900px){#shell{padding:16px}.layout{grid-template-columns:minmax(0,1fr) 270px;gap:12px}.lower{gap:12px}.actions{flex-wrap:wrap}.action{padding:8px}.panel{padding:12px}}
+@media(max-width:680px){#shell{padding:12px}.mast{margin-bottom:11px}.brand h1{font-size:12px}.brand p{font-size:8px}.sigil{width:36px;height:36px}.chapter-label{font-size:8px;padding:8px}.layout{grid-template-columns:1fr;gap:9px}.scene-wrap{border-radius:13px}.scene-top{top:9px;left:9px;right:9px}.location,.weather{padding:7px 9px}.location small{font-size:7px}.location strong{font-size:11px}.weather{font-size:7px}.objective{left:9px;bottom:8px;padding:8px 10px;font-size:10px}.objective small{font-size:7px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.panel{padding:10px;border-radius:12px}.story{grid-column:span 2;min-height:0}.story-feed{max-height:55px}.creature{padding:6px;gap:6px}.creature-icon{width:27px;height:27px;font-size:16px}.creature strong{font-size:9px}.creature small{font-size:8px}.creature-state{font-size:7px}.lower{grid-template-columns:1fr;gap:8px;margin-top:9px}.control-hint{font-size:9px}.actions{justify-content:flex-start}.action{font-size:9px;padding:8px}.mobile-pad{display:flex;gap:4px}.mobile-pad button{width:27px;height:27px;border-radius:7px;background:#ffffff12;border:1px solid #ffffff24}.scene-wrap canvas{aspect-ratio:16/10}}
+</style></head><body><div id="shell"><header class="mast"><div class="brand"><div class="sigil">✳</div><div><h1>ÁNH SÁNG CUỐI CÙNG</h1><p>NHẬT KÝ SINH TỒN · KANTO-X</p></div></div><div class="chapter-label" id="chapterLabel">HỒI I · NGOẠI Ô</div></header><main class="layout"><section class="scene-wrap"><canvas id="game" width="960" height="540" aria-label="Bản đồ hành trình"></canvas><div class="progress"><i id="progress"></i></div><div class="scene-top"><div class="location"><small id="regionTag"></small><strong id="regionName"></strong></div><div class="weather" id="weather"></div></div><div class="objective"><small>MỤC TIÊU TIẾP THEO</small><b id="objectiveText"></b></div><div class="toast" id="toast"></div></section><aside class="sidebar"><section class="panel"><div class="panel-head"><span class="eyebrow">Người sống sót</span><span class="survivor">✦ <span id="foodCount"></span> khẩu phần</span></div><p class="player-name">Bạn · Kẻ dẫn đường</p><div class="meter"><div class="meter-label"><span>SỨC KHỎE</span><span id="hpText"></span></div><div class="track"><div class="fill health" id="hpBar"></div></div></div><div class="meter"><div class="meter-label"><span>SỨC BỀN</span><span id="staminaText"></span></div><div class="track"><div class="fill energy" id="staminaBar"></div></div></div></section><section class="panel"><div class="panel-head"><span class="eyebrow">Bạn đồng hành</span><span class="eyebrow" id="partyCount"></span></div><div class="party" id="party"></div></section><section class="panel story"><div class="panel-head"><span class="eyebrow">Nhật ký hành trình</span><span class="eyebrow">● ĐANG GHI</span></div><div class="story-feed" id="storyFeed"></div></section></aside></main><section class="lower"><div class="panel controls"><div class="control-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> Di chuyển · <span class="key">E</span> Tương tác<br><span class="key">Q</span> Kỹ năng · <span class="key">Space</span> Né đòn · <span class="key">R</span> Chia thức ăn</div><div class="mobile-pad"><button data-move="up">↑</button><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div></div><div class="panel actions"><button class="action" id="feedBtn">🥫 Chia thức ăn <span class="key">R</span></button><button class="action" id="skillBtn">⚡ Kỹ năng <span class="key">Q</span></button><button class="action primary" id="interactBtn">Tương tác <span class="key">E</span></button></div></section></div><div class="overlay" id="intro"><div class="modal"><span class="kicker">KANTO-X · NĂM THỨ 12 SAU CƠN BÃO</span><h2>Ánh sáng không thuộc về một mình ta.</h2><p>Pokéball đã tắt. Những vùng đất cuối cùng đang chìm vào lạnh giá. Bạn tìm thấy một sinh vật Điện bé nhỏ trong quả cầu nứt — nó không phải vũ khí, mà là người bạn đầu tiên trên con đường đến Lò Phản Ứng Xanh.</p><p><b>Điều khiển:</b> WASD di chuyển · E tương tác · Q ra lệnh · Space né đòn · R chia thức ăn. Hãy để ý Niềm Tin và Đói/Mệt của bạn đồng hành.</p><div class="modal-actions"><button class="primary" id="startBtn">Bắt đầu hành trình →</button></div></div></div><div class="overlay hidden" id="ending"></div><script>
+(()=>{
+const $=id=>document.getElementById(id),cv=$('game'),c=cv.getContext('2d');
+const zones=[
+['Ngoại ô hoang tàn','KANTO-X · NGÀY 01','⚡ BÃO TỪ ĐANG TAN','HỒI I · NGOẠI Ô','Chạm vào quả cầu nứt phía trước','Voltchip','⚡','Điện',1,'Tia Điện Nhỏ','intro'],
+['Vùng Tro Tàn','VÙNG TRO TÀN · NGÀY 03','☄ TRO NÓNG · GIÓ ĐỔI CHIỀU','HỒI I · TRO TÀN','Đánh lui Kẻ Rình Tro và tìm nơi trú','Cindertail','🦊','Lửa',5,'Đốm Lửa','fight'],
+['Rừng Chết','RỪNG CHẾT · NGÀY 06','☁ SƯƠNG MÙ DÀY ĐẶC','HỒI I · RỪNG CHẾT','Tìm mầm ăn được và tránh bầy săn mồi','Mossbit','🌿','Cỏ',4,'Dây Leo Bắt','gather'],
+['Đầm Lầy Mặn','ĐẦM LẦY · NGÀY 10','☣ SƯƠNG ĐỘC · NƯỚC DÂNG','HỒI II · ĐẦM LẦY','Vượt qua đầm lầy và hạ Cua Đột Biến','Dewpup','💧','Nước',3,'Giọt Sương Lạnh','fight'],
+['Mỏ Sập & Động Pha Lê','MỎ PHA LÊ · NGÀY 14','⛏ TRẦN ĐÁ RUNG CHUYỂN','HỒI II · DƯỚI LÒNG ĐẤT','Dò lối an toàn, thu thập tinh thể xanh','Pebbit','🪨','Đất',6,'Đá Chắn Nhỏ','gather'],
+['Đỉnh Tháp Rỉ Sét','THÁP RỈ SÉT · NGÀY 19','🌪 CUỒNG PHONG CẤP 9','HỒI II · CUỒNG PHONG','Đánh bại Kẻ Gác Tháp giữa cuồng phong','Zephyrl','🪽','Bay',5,'Làn Gió Đẩy','fight'],
+['Khu Công Nghiệp','NHÀ MÁY · NGÀY 24','⚙ KHÓI ĐEN · KIM LOẠI RƠI','HỒI III · NHÀ MÁY','Sửa trạm phát và đánh thức lò phụ','Rivetkit','🔩','Thép',7,'Hàn Tạm','gather'],
+['Nghĩa Địa Ký Ức','NGHĨA ĐỊA · NGÀY 29','◌ TIẾNG VỌNG KHÔNG NGUỒN','HỒI III · KÝ ỨC','Đối mặt bóng ma của người gác lò','Wispkin','👻','Ma',4,'Ánh Lửa Lạc','fight'],
+['Khu Rừng Đột Biến','RỪNG ĐỘT BIẾN · NGÀY 35','☣ BÀO TỬ ĐỘC TRONG KHÔNG KHÍ','HỒI III · DỊCH BỆNH','Tìm thuốc giải giữa vùng dịch sinh học','Sporeling','🍄','Độc',5,'Bào Tử Dò','gather'],
+['Hầm Lạnh Cryo-Zero','TRẠM CRYO-ZERO · NGÀY 42','❄ ÂM 60°C · BÃO TUYẾT','HỒI CUỐI · ĐƯỜNG ĐẾN LÒ','Sống sót trước Cryo-Zero',null,'❄','Băng / Tâm linh',50,'Hút Sinh Lực','boss'],
+['Lõi Dự Phòng','LÕI DỰ PHÒNG · NGÀY 46','⚡ ĐIỆN ÁP VƯỢT NGƯỠNG','HỒI CUỐI · LÕI DỰ PHÒNG','Ngăn Voltarch-0 đánh thức toàn bộ lò',null,'🔱','Điện / Thép',58,'Xung Điện Từ','boss'],
+['Vùng Ký Ức','VÙNG KÝ ỨC · NGÀY 49','◌ KÝ ỨC BỊ NUỐT CHỬNG','HỒI CUỐI · KẺ NUỐT KÝ ỨC','Đối đầu Umbralis, giữ lấy ký ức',null,'🌑','Bóng tối / Ma',60,'Nuốt Ký Ức','boss'],
+['Lò Phản Ứng Xanh','LÒ PHẢN ỨNG XANH · NGÀY 52','✧ ÁNH SÁNG CUỐI CÙNG','HỒI CUỐI · LỰA CHỌN','Đánh bại Coreon-X và quyết định tương lai',null,'💠','Điện / Tâm linh',55,'Lò Vỡ','final']
+].map(a=>({name:a[0],tag:a[1],weather:a[2],chapter:a[3],task:a[4],pokemon:a[5],emoji:a[6],type:a[7],level:a[8],skill:a[9],kind:a[10]}));
+const critters={Voltchip:['⚡','#e4d566',61,23,1],Cindertail:['🦊','#ee9b67',58,17,5],Mossbit:['🌿','#9dcc72',60,22,4],Dewpup:['💧','#71c9d6',63,18,3],Pebbit:['🪨','#b2a997',59,16,6],Zephyrl:['🪽','#b9d9d6',62,19,5],Rivetkit:['🔩','#b7b7a2',57,20,7],Wispkin:['👻','#b9a9df',65,18,4],Sporeling:['🍄','#df91b0',61,20,5]};
+const foes=[['Kẻ Rình Tro','🐗',50,8],['Cua Đột Biến','🦀',55,9],['Kẻ Gác Tháp','🦅',70,10],['Cryo-Zero','❄️',150,12],['Voltarch-0','🔱',180,14],['Umbralis','🌑',200,15],['Coreon-X','💠',240,17]];
+let s={started:false,zone:0,party:[],food:3,hp:100,energy:100,trustBias:0,x:180,y:355,enemy:null,done:false,items:0,day:1,enemyClock:0,invuln:0,toast:0,logs:[],modal:false,ended:false};let keys={},last=performance.now(),parts=[];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a);
+function log(t){s.logs.unshift(t);s.logs=s.logs.slice(0,5);$('storyFeed').innerHTML=s.logs.map(x=>`<p>${x}</p>`).join('')}
+function note(t){$('toast').textContent=t;$('toast').classList.add('show');s.toast=2.1}
+function hud(){let z=zones[s.zone];$('regionName').textContent=z.name;$('regionTag').textContent=z.tag;$('weather').textContent=z.weather;$('chapterLabel').textContent=z.chapter;$('objectiveText').textContent=s.enemy?`Đánh lui ${s.enemy.name} · ${Math.ceil(s.enemy.hp)} HP`:s.done?'Đường đã thông — tiến đến vùng kế tiếp':z.task;$('foodCount').textContent=s.food;$('hpText').textContent=`${Math.ceil(s.hp)} / 100`;$('hpBar').style.width=s.hp+'%';$('staminaText').textContent=`${Math.ceil(s.energy)} / 100`;$('staminaBar').style.width=s.energy+'%';$('progress').style.width=s.zone/(zones.length-1)*100+'%';$('partyCount').textContent=String(s.party.length).padStart(2,'0')+' / 03';$('party').innerHTML=s.party.map(n=>{let a=critters[n];return `<div class="creature"><div class="creature-icon">${a[0]}${a[5]?'✦':''}</div><div><strong>${n} <small>Lv.${a[4]}</small></strong><small>${a.type||'Đồng hành'}</small><div class="mini-track"><i style="width:${a[2]}%"></i></div></div><div class="creature-state">${a[3]>75?'ĐÓI':a[2]<25?'XA CÁCH':'TIN '+a[2]}</div></div>`}).join('')||'<small style="color:#91a39c">Chưa có ai đồng hành.</small>'}
+function join(){let z=zones[s.zone],n=z.pokemon;if(!n||s.party.includes(n))return;let a=critters[n];a.type=z.type;s.party.push(n);note(`${n} quyết định đi cùng bạn.`);log(`<b>${n}</b> (${z.type}) đã chọn đi cùng bạn. Hãy cùng nhau sống sót.`)}
+function spawn(){let ix=s.zone===1?0:s.zone===3?1:s.zone===5?2:s.zone===9?3:s.zone===10?4:s.zone===11?5:6,f=foes[ix];s.enemy={name:f[0],emoji:f[1],hp:f[2],max:f[2],attack:f[3],x:735,y:350};note(`${f[0]} chắn đường! Né đòn và ra lệnh cho bạn đồng hành.`);log(`<b>${f[0]}</b> chắn lối đi. Bạn không cần chiến đấu một mình.`)}
+function interact(){if(!s.started||s.modal||s.ended)return;if(s.enemy){note('Đối thủ chắn đường. Dùng Q để ra lệnh tấn công!');return}let z=zones[s.zone];if(s.done){advance();return}if(z.kind==='intro'){if(!s.party.includes('Voltchip')){join();s.x=470;s.done=true;note('Voltchip bám theo bạn. Cùng tìm nơi trú nhé!')}else{s.done=true;note('Đêm đầu tiên — một đốm sáng nhỏ giữa tro tàn.')}return}if(z.kind==='gather'){s.items++;s.food++;s.energy=clamp(s.energy+12,0,100);if(!s.party.includes(z.pokemon))join();if(s.items>=2){s.items=0;s.done=true;note('Đủ vật liệu rồi — lối đi đã mở!')}else note('Đã tìm thấy thức ăn. Khảo sát thêm một điểm nữa.');log(`Bạn thu nhặt được <b>thức ăn</b>. ${z.pokemon} giúp tránh nguy hiểm.`);return}if(z.pokemon&&!s.party.includes(z.pokemon))join();spawn()}
+function advance(){if(s.zone>=zones.length-1){ending();return}s.zone++;s.day+=3;s.x=150;s.y=355;s.done=false;s.enemy=null;s.items=0;s.hp=clamp(s.hp+10,1,100);s.energy=clamp(s.energy+30,0,100);s.party.forEach(n=>{let a=critters[n];a[3]=clamp(a[3]+9,0,100);a[2]=clamp(a[2]+2,0,100)});log(`Đến <b>${zones[s.zone].name}</b>. Con đường phía trước không dễ dàng.`);note(`Chặng ${s.zone+1}/${zones.length} · ${zones[s.zone].name}`);hud();if(s.zone>=9)setTimeout(()=>{if(!s.enemy)spawn()},500)}
+
+function attack(){
+  if(!s.started||s.modal||s.ended)return;
+  if(!s.enemy){note('Không có mục tiêu ở gần. Khảo sát bằng E.');return}
+  if(s.energy<12){note('Sức bền thấp — dùng F để ăn hoặc né đòn để hồi phục!');return}
+  s.energy=clamp(s.energy-12,0,100);
+  const crit=Math.random()<.18, dmg=(12+Math.random()*8)*(crit?1.55:1);
+  s.enemy.hp-=dmg;
+  s.enemy.x+=crit?22:10;
+  burst(s.enemy.x,s.enemy.y,crit?'#d3f178':'#79e5d7',crit?16:8);
+  note(crit?`Tấn công chí mạng · ${Math.ceil(dmg)} sát thương!`:`Bạn đồng hành phản công · ${Math.ceil(dmg)} sát thương`);
+  if(s.enemy.hp<=0){winFight()}
+  hud();
+}
+
+function skill(){
+  if(!s.started||s.modal||s.ended)return;
+  if(!s.enemy){
+    if(s.party.length){evolve(s.party[(s.zone-1)%s.party.length]);}else note('Chưa có đồng hành để kích hoạt tiến hóa.');
+    return;
+  }
+  if(s.energy<28){note('Cần 28 sức bền để kích hoạt kỹ năng.');return}
+  s.energy-=28;
+  const n=s.party.length?s.party[0]:null,a=n?critters[n]:null;
+  const dmg=(22+Math.random()*12)*(a?1+a[4]/20:1);
+  s.enemy.hp-=dmg;
+  burst(s.enemy.x,s.enemy.y,a?'#d3f178':'#b9a9df',22);
+  s.party.forEach(name=>{const c=critters[name];c[2]=clamp(c[2]+4,0,100);c[3]=clamp(c[3]-2,0,100)});
+  note(`${n?n+'':'Bạn'} dùng kỹ năng ${zones[s.zone].skill} · ${Math.ceil(dmg)} sát thương!`);
+  if(s.enemy.hp<=0)winFight();
+  hud();
+}
+
+function dodge(){
+  if(!s.started||s.modal||s.ended)return;
+  if(s.energy<8){note('Không đủ sức bền để né!');return}
+  s.energy-=8;s.invuln=1.1;
+  s.x=clamp(s.x+(keys.ArrowLeft||keys.KeyA?-75:75),70,820);
+  burst(s.x,s.y,'#79e5d7',10);
+  note('Né đòn! Sức bền sẽ hồi lại sau vài giây.');
+}
+
+function feed(){
+  if(!s.started||s.modal||s.ended)return;
+  if(s.food<=0){note('Kho thức ăn đã cạn.');return}
+  s.food--;s.hp=clamp(s.hp+18,0,100);s.energy=clamp(s.energy+24,0,100);
+  s.party.forEach(n=>{const a=critters[n];a[3]=clamp(a[3]+22,0,100);a[2]=clamp(a[2]+3,0,100)});
+  burst(s.x,s.y,'#e4d566',14);
+  note('Ăn một khẩu phần — sức khỏe và tinh thần phục hồi.');log('Bạn chia <b>thức ăn</b>. Những sinh linh bên cạnh càng tin tưởng hơn.');hud();
+}
+
+function winFight(){
+  s.enemy=null;s.done=true;s.invuln=0;
+  s.party.forEach(n=>{const a=critters[n];a[2]=clamp(a[2]+8,0,100);a[3]=clamp(a[3]-4,0,100);a[4]=clamp(a[4]+1,1,99)});
+  s.hp=clamp(s.hp+8,0,100);s.energy=clamp(s.energy+20,0,100);
+  burst(735,350,'#d3f178',28);
+  note('Chướng ngại đã gục — con đường phía trước mở ra!');
+  log(`<b>Chiến thắng</b>. Bạn và đồng đội cùng vượt qua nguy hiểm.`);
+  hud();
+}
+
+function evolve(name){
+  const a=critters[name];if(!a||a[5]){note(a&&a[5]?`${name} đã hoàn thành tiến hóa.`:'Không có sinh linh nào có thể tiến hóa lúc này.');return}
+  a[5]=true;a[4]+=3;a[2]=clamp(a[2]+12,0,100);
+  burst(s.x,s.y,a[1],32);
+  note(`${name} tiến hóa · hình thái mới nhận thêm sức mạnh!`);log(`<b>${name}</b> tiến hóa nhờ niềm tin và sự sống còn của cả đội.`);hud();
+}
+
+function ending(){
+  s.modal=true;s.ended=true;
+  const modal=$('intro');
+  modal.classList.remove('hidden');modal.innerHTML=`<div class="intro-card"><small>KẾT THÚC CUỐI CÙNG</small><h2>Coreon-X đã phá vỡ lớp bảo vệ lõi</h2><p>Hệ thống vẫn còn 5 phút trước khi cả Kanto-X chìm trong bão năng lượng. Bạn có thể nạp lại ký ức của nhân loại — hoặc giải phóng chúng khỏi máy móc.</p><div class="choice-row"><button class="choice" id="restore"><b>Khôi phục thế giới cũ</b><small>Trả lại ánh sáng và ký ức, với giá phải gánh những sai lầm xưa.</small></button><button class="choice" id="release"><b>Giải phóng ký ức</b><small>Thả mọi người khỏi quá khứ. Không còn định mệnh, chỉ còn tự do.</small></button></div></div>`;
+  $('restore').onclick=()=>finishEnding('khôi-phục','Bạn khởi động lại lõi. Ánh sáng trở lại, và lần đầu tiên trong nhiều thập kỷ con người chọn cách sống cùng ký ức.');
+  $('release').onclick=()=>finishEnding('giải-phóng','Bạn xóa lối chạm của Coreon-X. Ký ức bay đi tự do; không ai bị ép buộc nhớ lại, nhưng tất cả đều được chọn lại con đường.');
+}
+
+function finishEnding(code,summary){
+  s.modal=false;
+  const modal=$('intro');modal.classList.remove('hidden');
+  modal.innerHTML=`<div class="intro-card"><small>KẾT THÚC · ${code.toUpperHTML?code.toUpperCase():code.toUpperCase()}</small><h2>Ánh sáng cuối cùng</h2><p>${summary}</p><div class="stats"><span>NGÀY <b>${s.day}</b></span><span>ĐỒNG ĐỘNG <b>${s.party.length}</b></span><span>NIỀM TIN <b>${Math.round(s.party.reduce((n,x)=>n+critters[x][2],0)/Math.max(1,s.party.length))}</b></span></div><button id="again" class="choice" style="margin-top:18px;width:100%"><b>Hành trình mới</b></button></div>`;
+  $('again').onclick=()=>location.reload();
+  log(`<b>Kết thúc:</b> ${summary}`);
+}
+
+function burst(x,y,color,n){for(let i=0;i<n;i++)parts.push({x,y,vx:rand(-120,120),vy:rand(-120,80),life:rand(.35,1),max:1,color,r:rand(1.5,4.5)})}
+
+function drawBackground(dt){
+  let z=zones[s.zone], grad=c.createLinearGradient(0,0,0,540);
+  grad.addColorStop(0,s.zone<3?'#183c45':s.zone<6?'#283b3a':s.zone<9?'#1a3036':'#101a27');
+  grad.addColorStop(1,'#7d7653');c.fillStyle=grad;c.fillRect(0,0,960,540);
+  c.fillStyle='#090f12cc';c.beginPath();c.moveTo(0,360);c.lineTo(120,300);c.lineTo(260,350);c.lineTo(390,260);c.lineTo(520,350);c.lineTo(690,250);c.lineTo(820,330);c.lineTo(960,300);c.lineTo(960,540);c.lineTo(0,540);c.closePath();c.fill();
+  c.fillStyle=s.zone>=9?'#1c3045':'#66715d';c.fillRect(0,405,960,135);
+  c.fillStyle='#b9b08a26';for(let i=0;i<18;i++){let x=(i*137+s.zone*31)%960;c.fillRect(x,410+(i%4)*22,70+i%3*18,5)}
+  c.globalAlpha=.65;
+  for(let i=0;i<14;i++){let x=(i*79+s.zone*57)%960,y=80+(i*41)%250;c.fillStyle=i%2?'#d3f17833':'#79e5d733';c.beginPath();c.arc(x,y,2+(i%3),0,Math.PI*2);c.fill()}
+  c.globalAlpha=1;
+  if(s.zone===9||s.zone===10||s.zone===11||s.zone===12){c.fillStyle='#4dc4cf22';c.fillRect(760,230,130,210);c.strokeStyle='#79e5d788';c.strokeRect(760,230,130,210)}
+}
+
+function drawPlayer(){
+  if(s.invuln>0&&Math.floor(s.invuln*12)%2)return;
+  c.save();c.translate(s.x,s.y);
+  c.fillStyle='#b9c8a5';c.beginPath();c.ellipse(0,18,24,8,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#d9dfcf';c.beginPath();c.arc(0,-13,11,0,Math.PI*2);c.fill();
+  c.fillStyle='#263b3d';c.fillRect(-10,-2,20,30);c.fillStyle='#d3f178';c.fillRect(-13,5,6,25);c.fillRect(7,5,6,25);
+  c.restore();
+}
+
+function drawParty(){
+  s.party.forEach((n,i)=>{const a=critters[n];c.save();c.translate(s.x-45-i*30,s.y+10+(i%2)*14);c.fillStyle=a[1]+'55';c.beginPath();c.arc(0,0,16,0,Math.PI*2);c.fill();c.font='22px serif';c.textAlign='center';c.fillText(a[0],0,8);c.restore()})
+}
+
+function drawEnemy(){if(!s.enemy)return;const e=s.enemy;c.save();c.translate(e.x,e.y);c.fillStyle='#171718aa';c.beginPath();c.ellipse(0,22,44,12,0,0,Math.PI*2);c.fill();c.font='70px serif';c.textAlign='center';c.fillText(e.emoji,0,18);c.fillStyle='#9e4c4c';c.fillRect(-42,-62,84,7);c.fillStyle='#d6dd91';c.fillRect(-42,-62,84*(e.hp/e.max),7);c.fillStyle='#edf3eb';c.font='11px Manrope';c.fillText(e.name,0,-70);c.restore()}
+
+function drawParts(dt){parts.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=90*dt;c.globalAlpha=clamp(p.life/p.max,0,1);c.fillStyle=p.color;c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fill()});parts=parts.filter(p=>p.life>0);c.globalAlpha=1}
+
+function loop(now){const dt=Math.min((now-last)/1000,.033);last=now;if(s.started&&!s.modal&&!s.ended){const speed=(keys.ShiftLeft||keys.ShiftRight?155:105)*(dt);if(keys.KeyW||keys.ArrowUp)s.y-=speed;if(keys.KeyS||keys.ArrowDown)s.y+=speed;if(keys.KeyA||keys.ArrowLeft)s.x-=speed;if(keys.KeyD||keys.ArrowRight)s.x+=speed;s.x=clamp(s.x,45,900);s.y=clamp(s.y,220,470);s.energy=clamp(s.energy+(s.enemy?1.8:2.8)*dt,0,100);if(s.invuln>0)s.invuln-=dt;if(s.toast>0){s.toast-=dt;if(s.toast<=0)$('toast').classList.remove('show')}s.party.forEach(n=>{const a=critters[n];a[3]=clamp(a[3]-dt*.35,0,100);if(a[3]<20)a[2]=clamp(a[2]-dt*.12,0,100)});if(s.enemy&&s.enemyClock<=0){s.enemyClock=1.7-rand(0,.6)}else s.enemyClock-=dt;if(s.enemy&&s.enemyClock<=0&&s.invuln<=0&&!s.modal){if(Math.abs(s.x-s.enemy.x)<330&&Math.abs(s.y-s.enemy.y)<240){const dmg=s.enemy.attack*(.8+Math.random*.45);if(s.hp-dmg<=0){s.hp=18;s.enemy.hp=Math.max(s.enemy.hp,s.enemy.max*.45);note('Bạn ngã xuống, nhưng đồng đội đã kéo bạn trở dậy.');log('Đội đã cứu bạn khỏi bờ vực. Hãy phân phối sức bền và thử lại.')}else{s.hp-=dmg;burst(s.x,s.y,'#cf7b73',10);note(`${s.enemy.name} gây ${Math.ceil(dmg)} sát thương!`)}s.enemyClock=1.5}}hud()}
+drawBackground(dt);drawParty();drawPlayer();drawEnemy();drawParts(dt);requestAnimationFrame(loop)}
+
+function setupEvents(){
+  addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='KeyE')interact();if(e.code==='KeyQ')skill();if(e.code==='KeyF')feed();if(e.code==='Space'||e.code==='KeyX')attack();if(e.code==='ShiftLeft'||e.code==='ShiftRight')dodge();});
+  addEventListener('keyup',e=>{keys[e.code]=false});
+  const actionMap={actAttack:attack,actDodge:dodge,actFeed:feed,actInteract:interact};
+  Object.entries(actionMap).forEach(([id,fn])=>{const b=$(id);if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();fn()})});
+  document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('pointerdown',()=>{const k=b.dataset.key;if(k==='E')interact();if(k==='Q')skill();if(k==='F')feed();if(k==='X')attack()}));
+}
+
+const startBtn=$('startBtn');
+if(startBtn)startBtn.addEventListener('click',()=>{$('intro').classList.add('hidden');s.started=true;note('Hành trình bắt đầu — đến gần quả cầu nứt.');log('Bạn bước ra khỏi hầm trú ẩn. <b>Voltchip</b> đang chờ gần quả cầu nứt.');join();s.done=true;hud()});
+setupEvents();s.party=[];log('Bạn tỉnh dậy sau cơn bão. Ngoại ô trống rỗng, nhưng vẫn còn tia sáng.');hud();requestAnimationFrame(loop);
+})();
+
+</script></body></html>
