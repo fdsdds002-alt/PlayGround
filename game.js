@@ -42,8 +42,20 @@ function callPartner(){player.called=!player.called;toast(player.called?'VOLTCHI
 $('startBtn').onclick=()=>{ $('startScreen').classList.remove('visible');started=true;showDialog('VOLTCHIP','Ta còn đủ sức... tạm thời. Chạy thật sát, đừng ép ta bắn mãi.',()=>{$('objectiveText').textContent='Tìm Pokémon nương tựa'})};
 $('dialogNext').onclick=()=>{if(dialogCb){const cb=dialogCb;dialogCb=null;$('dialog').classList.remove('visible');cb()}};
 let dialogCb=null;
+let eventBosses={cryo:false,voltarch:false,umbralis:false};
 function showDialog(s,t,cb){$('speaker').textContent=s;$('dialogText').textContent=t;dialogCb=cb;$('dialog').classList.add('visible')}
+function spawnEventBoss(name,type,level,x,y,hp){showDialog(name,'Boss sự kiện xuất hiện. Chạm mục tiêu và né tránh các đòn của '+name+'.',()=>{});enemies.push({x,y,r:34,hp,maxHp:hp,type,level,cd:1,boss:true,event:true})}
+function showEnding(choice){ending=true;$('endingMenu').classList.remove('visible');paused=true;showDialog('KẾT THÚC',choice==='light'?'Lò đã tắt. Các Pokémon huyền thoại được giải phóng, nhưng bóng tối bao trùm toàn vùng.':'Pokémon gắn bó nhất đã rời đi trong ánh sáng. Lò tiếp tục tồn tại, còn Kanto-X giữ được một tia hy vọng.',()=>{$('startScreen').classList.add('visible');$('startScreen').querySelector('button').textContent='CHƠI LẠI';$('startScreen').querySelector('button').onclick=()=>location.reload()})}
 $('pauseBtn').onclick=()=>togglePause();$('resumeBtn').onclick=togglePause;$('resetBtn').onclick=()=>location.reload();
+
+const codex={pokemon:[['Voltchip','Điện · Lv 1','Tia Điện Nhỏ · Dụ Đèn · Lv 8 Sạc Ngược'],['Cindertail','Lửa · Lv 5','Đốm Lửa · Lv 12 Đuôi Than'],['Mossbit','Cỏ · Lv 4','Dây Leo Bắt · Lv 10 Hạt Dưỡng'],['Dewpup','Nước · Lv 3','Giọt Sương Lạnh · Bong Bóng Dò · Lv 11 Lọc Mặn'],['Pebbit','Đất · Lv 6','Đá Chắn Nhỏ · Dò Hang · Lv 14 Nện Đất'],['Zephyrl','Bay · Lv 5','Làn Gió Đẩy · Lv 13 Tiếng Vút'],['Rivetkit','Thép · Lv 7','Hàn Tạm · Lv 15 Tia Hàn'],['Wispkin','Ma · Lv 4','Ánh Lửa Lạc · Lv 12 Thì Thầm'],['Sporeling','Độc · Lv 5','Bào Tử Dò · Lv 13 Nhựa Kháng']],evolution:[['Lumivolt','Điện / Tiên · Lv 18','Vòng Bảo Hộ · Lv 26 Tia Sáng Trị Liệu · Lv 36 Solavolt'],['Arcspark','Điện / Bóng tối · Lv 18','Sét Đen · Lv 26 Chập Mạch · Lv 36 Overloadx'],['Hearthfox / Ashfang','Lửa / Đất hoặc Lửa / Độc · Lv 20','Lửa Trại Ấm / Cắn Tro Độc · cấp cuối Lv 38'],['Bloomdeer / Thornstalk','Cỏ / Nước hoặc Cỏ / Ma · Lv 19','Suối Nguồn / Gai Rút Máu · cấp cuối Lv 37'],['Mistfin / Mirefang','Nước / Băng hoặc Nước / Độc · Lv 20','Màn Sương Tinh Khiết / Vũng Bùn Độc · cấp cuối Lv 38'],['Basaltor / Cragfiend','Đất / Thép hoặc Đất / Bóng tối · Lv 22','Thành Vách / Khe Nứt Đen · cấp cuối Lv 40'],['Skylarkx / Galeclaw','Bay / Điện hoặc Bay / Bóng tối · Lv 21','Cánh Dẫn Đường / Cào Xé Tốc Độ · cấp cuối Lv 39'],['Cogguard / Rustreaper','Thép / Điện hoặc Thép / Ma · Lv 23','Rơ-le Bảo Vệ / Rỉ Ăn Mòn · cấp cuối Lv 41'],['Lanternshade / Hollowmaw','Ma / Tiên hoặc Ma / Bóng tối · Lv 22','Đèn Dẫn Hồn / Nuốt Bóng · cấp cuối Lv 40'],['Herbacure / Venomfang','Độc / Cỏ hoặc Độc / Bóng tối · Lv 21','Thuốc Giải Thảo Dược / Nọc Độc Tích Tụ · cấp cuối Lv 39']],boss:[['Cryo-Zero','Băng / Tâm Linh · Lv 50','Sự kiện Hồi II: đầm lạnh và ký ức đóng băng'],['Voltarch-0','Điện / Thép · Lv 58','Sự kiện Hồi III: răng cưa công nghiệp sống'],['Umbralis','Bóng Tối / Ma · Lv 60','Sự kiện Hồi III: bóng che toàn bộ nghĩa địa'],['Coreon-X','Điện / Tâm Linh · Lv 55','Hút Sinh Lực · Sóng Điện Từ · Lò Vỡ']],journey:[['Hồi I','Ngoại ô · Vùng Tro Tàn · Rừng Chết','Tìm đồng hành, sống sót qua bão và chọn nhánh điện'],['Hồi II','Đầm Lầy Mặn · Mỏ Sập · Động Pha Lê','Vượt vùng muối, thạch và lần truy tìm Cryo-Zero'],['Hồi III','Tháp Rỉ Sét · Công Nghiệp · Nghĩa Địa · Rừng Đột Biến','Đối mặt các boss và tới Lò Phản Ứng Xanh']]};
+let codexTab='pokemon';
+function renderCodex(){const el=$('codexContent'),data=codex[codexTab];el.innerHTML='<div class="codexGrid">'+data.map((v,i)=>{const unlocked=codexTab==='pokemon'?(i===0||i<3||(i<6&&chapter>1)||(i>=6&&chapter===3)):true;return '<article class="codexCard '+(unlocked?'':'locked')+'"><span class="unlock">'+(unlocked?'●':'○')+'</span><h3>'+v[0]+'</h3><small>'+v[1]+'</small><small>'+v[2]+'</small></article>'}).join('')+'</div>'}
+$('codexBtn').onclick=()=>{codexTab='pokemon';document.querySelectorAll('.codexTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===codexTab));renderCodex();$('codexMenu').classList.add('visible')};
+$('codexClose').onclick=()=>$('codexMenu').classList.remove('visible');
+$('endingLight').onclick=()=>showEnding('light');
+$('endingSacrifice').onclick=()=>showEnding('sacrifice');
+document.querySelectorAll('.codexTabs button').forEach(b=>b.onclick=()=>{codexTab=b.dataset.tab;document.querySelectorAll('.codexTabs button').forEach(x=>x.classList.toggle('active',x===b));renderCodex()});
 function togglePause(){paused=!paused;$('pauseMenu').classList.toggle('visible',paused)}
 $('skillBtn').addEventListener('pointerdown',e=>{e.prevent;e.preventDefault();skill()});$('dashBtn').onclick=dash;$('callBtn').onclick=callPartner;
 $('autoBtn').onclick=()=>toast('AUTO-TARGET: GẦN NHẤT');
@@ -66,7 +78,7 @@ function update(dt){if(!started||paused||ending)return;
  if(player.called){let a=Math.atan2(player.y-(player.y+Math.sin(performance.now()/400)*20)-(Math.sin(performance.now()/400)*10),player.x-(player.x+Math.cos(performance.now()/400)*18)-(Math.cos(performance.now()/400)*10));}
  for(const p of projectiles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
  projectiles=projectiles.filter(p=>p.life>0);
- for(const p of projectiles)for(const e of enemies){if(dist(p,e)<e.r+p.r){e.hp-=p.damage;p.life=0;particles.push({x:e.x,y:e.y,vx:rand(-60,60),vy:rand(-60,60),life:.5,c:'#ffe7a1'});if(e.hp<=0){e.dead=true;kills++;player.xp+=18;party[0].trust=Math.min(100,party[0].trust+3);spawnPickup();toast(e.type.toUpperCase()+' LÀ ĐỒNG HÀNH')}}}
+ for(const p of projectiles)for(const e of enemies){if(dist(p,e)<e.r+p.r){e.hp-=p.damage;p.life=0;particles.push({x:e.x,y:e.y,vx:rand(-60,60),vy:rand(-60,60),life:.5,c:'#ffe7a1'});if(e.hp<=0){e.dead=true;kills++;player.xp+=18;party[0].trust=Math.min(100,party[0].trust+3);spawnPickup();toast(e.type.toUpperCase()+' LÀ ĐỒNG HÀNH');if(e.core){$('endingMenu').classList.add('visible');paused=true}}}}
  enemies=enemies.filter(e=>!e.dead);
  for(const e of enemies){e.cd-=dt;let d=dist(player,e);if(d<240){let a=Math.atan2(player.y-e.y,player.x-e.x);e.x+=Math.cos(a)*35*dt;e.y+=Math.sin(a)*35*dt;if(d<e.r+player.r+4&&e.cd<=0){damagePlayer(5+chapter,e.x,e.y);e.cd=1.2}}}
  for(const p of pickups){if(!p.got&&dist(player,p)<25){p.got=true;player.hp=Math.min(player.maxHp,player.hp+5);player.trust=Math.min(100,player.trust+2);player.xp+=8}}
@@ -78,10 +90,15 @@ function update(dt){if(!started||paused||ending)return;
  if(kills>=8&&chapter===1){enterChapter(2);kills=0;player.x=600}
  if(kills>=10&&chapter===2){enterChapter(3);kills=0;player.x=700}
  if(player.hp<=0){paused=true;showDialog('HỆ THỐNG','Niềm tin đang cạn. Voltchip rời khỏi ánh sáng...',$=>{})}
+ if(chapter===2&&kills>=5&&!eventBosses.cryo){eventBosses.cryo=true;spawnEventBoss('Cryo-Zero','cryo',50,2100,720,350)}
+ if(chapter===3&&player.x>1600&&!eventBosses.voltach){eventBosses.voltach=true;spawnEventBoss('Voltarch-0','voltarch',58,2050,820,430)}
+ if(chapter===3&&player.x>2100&&!eventBosses.umbralis){eventBosses.umbralis=true;spawnEventBoss('Umbralis','umbralis',60,2250,620,500)}
  if(chapter===3&&player.x>2350&&!bossSpawned){bossSpawned=true;spawnBoss()}
 }
 
-function spawnBoss(){showDialog('COREON-X','Các ngươi dùng Pokéball để dọa nạn nhân. Nhưng thế giới sẽ nhắc ta ai mới là con mồi.',()=>{});enemies.push({x:2440,y:700,r:38,hp:420,maxHp:420,type:'coreon',level:55,cd:1,boss:true})}
+function spawnBoss(){showDialog('COREON-X','Các ngươi dùng Pokéball để dọa nạn nhân. Nhưng thế giới sẽ nhắc ta ai mới là con mồi.',()=>{});enemies.push({x:2440,y:700,r:38,hp:420,maxHp:420,type:'coreon',level:55,cd:1,boss:true,core:true})}
+
+for(let i=0;i<1;i++){}
 
 function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
  ctx.save();ctx.translate(-cam.x,-cam.y);
