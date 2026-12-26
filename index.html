@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#020711">
+<meta name="description" content="Sea of Darkness — Biển Bóng Đêm: trận chiến sinh tồn trên boong tàu trước Thủy Quái giữa đại dương tăm tối.">
+<title>Sea of Darkness — Biển Bóng Đêm</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="title">
+
+<canvas id="game" aria-label="Trận chiến trên biển giữa con tàu ma và Thủy Quái"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== HUD ===================== -->
+<div id="hud" class="hud is-hidden" aria-label="Trạng thái trận chiến">
+  <div class="hud-card hud-left">
+    <div class="hud-row">
+      <span class="hud-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 15.5h18l-3.2 4.5H7L3 15.5Z" fill="currentColor" opacity=".9"/><path d="M12 3v9M12 4l6 7H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c2.6 0 2.6 1.4 5.3 1.4S12 20 12 20s1 1.4 3.7 1.4S17.4 20 20 20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+      </span>
+      <span class="hud-label">THUYỀN</span>
+      <span class="hud-num" id="shipNum">100</span>
+    </div>
+    <div class="meter ship-meter" role="progressbar" aria-label="Độ bền con tàu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <i class="meter-fill" id="shipFill"></i>
+      <span class="meter-sheen"></span>
+    </div>
+    <div class="hud-row hud-sub">
+      <span class="hud-mini">THỦY THỦ</span>
+      <span class="crew" id="crew" aria-label="Thủy thủ còn lại"></span>
+    </div>
+  </div>
+
+  <div class="score-wrap">
+    <span class="score-label">ĐIỂM</span>
+    <span class="score-value" id="scoreVal">0</span>
+    <span class="combo-pill" id="comboPill">COMBO ×1</span>
+  </div>
+
+  <div class="hud-card hud-right">
+    <div class="hud-row">
+      <span class="hud-num" id="bossNum">240</span>
+      <span class="hud-label">THỦY QUÁI</span>
+      <span class="hud-ico boss-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4.4 0 7.5 3 7.5 6.8 0 2.4-1 4.2-2.5 5.3v2.2c0 .8-.6 1.4-1.4 1.4H8.4c-.8 0-1.4-.6-1.4-1.4v-2.2C5.5 14 4.5 12.2 4.5 9.8 4.5 6 7.6 3 12 3Z" fill="currentColor" opacity=".9"/><path d="M8 10.2c.8-.8 2-.9 3-.2M16 10.2c-.8-.8-2-.9-3-.2" stroke="#1b0a16" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.4" cy="11.3" r="1.2" fill="#1b0a16"/><circle cx="14.6" cy="11.3" r="1.2" fill="#1b0a16"/><path d="M6.5 18.6c-1.6.8-2 2.4-1.2 3.4M10 19.2c-.5 1.2-.3 2.4.4 3.2M14 19.2c.5 1.2.3 2.4-.4 3.2M17.5 18.6c1.6.8 2 2.4 1.2 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="meter boss-meter ticked" role="progressbar" aria-label="Máu Thủy Quái" aria-valuemin="0" aria-valuemax="240" aria-valuenow="240">
+      <i class="meter-fill" id="bossFill"></i>
+      <span class="meter-sheen"></span>
+    </div>
+    <div class="hud-row hud-sub">
+      <span class="hud-mini" id="phaseLabel">GIAI ĐOẠN I</span>
+      <span class="phase-dots" id="phaseDots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <div class="toast-title"></div>
+  <div class="toast-sub"></div>
+</div>
+
+<div id="hint" class="hint is-hidden" aria-hidden="true">
+  <span class="hint-desktop"><kbd>A</kbd><kbd>D</kbd> di chuyển</span>
+  <span class="hint-desktop"><kbd>SPACE</kbd> nhảy</span>
+  <span class="hint-desktop"><kbd>J</kbd> chém kiếm</span>
+  <span class="hint-desktop"><kbd>K</kbd> bắn súng</span>
+  <span class="hint-touch">Dùng các nút bên dưới để chiến đấu</span>
+</div>
+
+<!-- ===================== CONTROLS ===================== -->
+<div id="controls" class="controls is-hidden" aria-label="Điều khiển trận đấu">
+  <div class="pad pad-move">
+    <button id="btnLeft" class="ctrl" type="button" aria-label="Di chuyển sang trái" title="Trái (A / ←)">
+      <span class="ctrl-disc">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15.5 5 8 12l7.5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="ctrl-label">TRÁI</span>
+    </button>
+    <button id="btnRight" class="ctrl" type="button" aria-label="Di chuyển sang phải" title="Phải (D / →)">
+      <span class="ctrl-disc">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 5 16 12l-7.5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="ctrl-label">PHẢI</span>
+    </button>
+  </div>
+  <div class="pad pad-actions">
+    <button id="btnJump" class="ctrl ctrl-jump" type="button" aria-label="Nhảy" title="Nhảy (Space / W)">
+      <span class="ctrl-disc">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V6M12 5l-5.2 5.4M12 5l5.2 5.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/></svg>
+      </span>
+      <span class="ctrl-label">NHẢY</span>
+    </button>
+    <button id="btnSword" class="ctrl ctrl-sword" type="button" aria-label="Chém kiếm" title="Chém kiếm (J / Z)">
+      <span class="ctrl-disc">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 3.2c-4.8.5-8.6 2.9-11.3 6.6L6 12.2l-2.5.2-.8 2.3 2.7.3.3 2.7 2.3-.8.2-2.5 2.4-2.2c3.7-2.7 6.1-6.5 6.6-11.3l2.3 2.3Z" fill="currentColor" opacity=".92"/><path d="m6.2 17.6-2.9 2.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m4.9 14.8 4.3 4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="ctrl-label">KIẾM</span>
+    </button>
+    <button id="btnShoot" class="ctrl ctrl-shoot" type="button" aria-label="Bắn súng" title="Bắn (K / X)">
+      <span class="ctrl-disc">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 8.2h13.2l2.8 1.6v3.1h-4.6l-1.2 5.4h-3l-.9-5.4H5.6L3.2 11V8.2Z" fill="currentColor" opacity=".92"/><path d="M8 13h4.2" stroke="#0a1826" stroke-width="1.8" stroke-linecap="round" opacity=".55"/><path d="M20.2 8.4h1.8M20.6 11h1.4M19.6 6.1l1.2-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>
+      </span>
+      <span class="ctrl-label">BẮN</span>
+    </button>
+  </div>
+</div>
+
+<div id="sys" class="sys is-hidden">
+  <button id="pauseBtn" class="icon-btn" type="button" aria-label="Tạm dừng" title="Tạm dừng (P / Esc)">
+    <svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg>
+  </button>
+  <button id="muteBtn" class="icon-btn" type="button" aria-label="Tắt âm thanh" title="Bật / tắt âm thanh">
+    <svg class="ico-sound" viewBox="0 0 24 24" fill="none"><path d="M4 9.4v5.2h3.6l4.6 3.6V5.8L7.6 9.4H4Z" fill="currentColor"/><path d="M15.4 8.6c1.7 1.7 1.7 5.1 0 6.8M18 6.2c3.2 3.2 3.2 8.4 0 11.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg class="ico-muted" viewBox="0 0 24 24" fill="none"><path d="M4 9.4v5.2h3.6l4.6 3.6V5.8L7.6 9.4H4Z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<!-- ===================== TITLE SCREEN ===================== -->
+<section id="titleScreen" class="screen title-screen" aria-label="Màn hình chính">
+  <div class="title-inner">
+    <div class="eyebrow"><span class="eyebrow-line"></span>HÀNH TRÌNH HUYỀN THOẠI · 1698</div>
+    <h1 class="game-title" aria-label="Sea of Darkness">
+      <span class="title-small">SEA OF</span>
+      <span class="title-big">DARKNESS</span>
+    </h1>
+    <div class="title-vn"><span>BIỂN BÓNG ĐÊM</span></div>
+    <p class="title-desc">Giữa vùng biển không một vì sao, con tàu cuối cùng đã đánh thức <strong>Thủy Quái</strong> dưới đáy vực. Hãy trụ vững trên boong tàu, hạ gục nó trước khi bóng tối nuốt chửng tất cả.</p>
+
+    <div class="title-actions">
+      <button id="startBtn" type="button" class="btn btn-primary btn-start" aria-label="Start Game">
+        <span class="btn-sheen"></span>
+        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 3.2c-4.8.5-8.6 2.9-11.3 6.6L6 12.2l-2.5.2-.8 2.3 2.7.3.3 2.7 2.3-.8.2-2.5 2.4-2.2c3.7-2.7 6.1-6.5 6.6-11.3l2.3 2.3Z" fill="currentColor"/><path d="m6.2 17.6-2.9 2.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m4.9 14.8 4.3 4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>BẮT ĐẦU HÀNH TRÌNH</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="title-record"><span>KỶ LỤC CÁ NHÂN</span><strong id="titleBest">0</strong></div>
+    </div>
+
+    <div class="title-keys">
+      <div class="tk"><span class="tk-keys"><kbd>A</kbd><kbd>D</kbd><span class="tk-or">/</span><kbd>←</kbd><kbd>→</kbd></span><em>Di chuyển</em></div>
+      <div class="tk"><span class="tk-keys"><kbd>SPACE</kbd></span><em>Nhảy</em></div>
+      <div class="tk"><span class="tk-keys"><kbd>J</kbd><kbd>Z</kbd></span><em>Chém kiếm</em></div>
+      <div class="tk"><span class="tk-keys"><kbd>K</kbd><kbd>X</kbd></span><em>Bắn súng</em></div>
+    </div>
+    <div class="title-touch-note">Chạm nút cảm ứng ngay khi trận chiến bắt đầu.</div>
+  </div>
+
+  <div class="title-chapter" aria-hidden="true">
+    <span class="chapter-num">CHƯƠNG I</span>
+    <span class="chapter-name">VỰC KHÔNG ĐÁY</span>
+    <span class="chapter-line"></span>
+    <span class="chapter-meta">3 THỦY THỦ · 3 GIAI ĐOẠN · 1 THỦY QUÁI</span>
+  </div>
+</section>
+
+<!-- ===================== PAUSE SCREEN ===================== -->
+<section id="pauseScreen" class="screen overlay-screen is-hidden" aria-label="Tạm dừng" aria-hidden="true">
+  <div class="glass-card pause-card">
+    <div class="eyebrow centered"><span class="eyebrow-line"></span>TẠM DỪNG<span class="eyebrow-line"></span></div>
+    <h2 class="card-title">MỘT HƠI THỞ<br><span>TRƯỚC BÓNG TỐI</span></h2>
+    <p class="card-desc">Sóng vẫn đang gào thét ngoài kia. Thủy Quái vẫn đang chờ.</p>
+    <div class="card-actions">
+      <button id="resumeBtn" type="button" class="btn btn-primary"><span>TIẾP TỤC CHIẾN ĐẤU</span></button>
+      <div class="card-actions-row">
+        <button id="restartBtn" type="button" class="btn btn-ghost">CHƠI LẠI</button>
+        <button id="homeBtn" type="button" class="btn btn-ghost">MÀN HÌNH CHÍNH</button>
+      </div>
+    </div>
+    <div class="pause-keys">
+      <span><kbd>A</kbd><kbd>D</kbd> Di chuyển</span><span><kbd>SPACE</kbd> Nhảy</span><span><kbd>J</kbd> Kiếm</span><span><kbd>K</kbd> Súng</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULT SCREEN ===================== -->
+<section id="resultScreen" class="screen overlay-screen is-hidden" aria-label="Kết quả trận chiến" aria-hidden="true">
+  <div class="glass-card result-card">
+    <div class="result-crest" id="resultCrest" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M32 5l6.2 14.8L54 22l-11 10.2L45.8 49 32 40.8 18.2 49 21 32.2 10 22l15.8-2.2L32 5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="29" r="5.4" fill="currentColor"/></svg>
+    </div>
+    <div class="eyebrow centered" id="resultKicker"><span class="eyebrow-line"></span>CHIẾN THẮNG<span class="eyebrow-line"></span></div>
+    <h2 class="card-title result-title" id="resultTitle">THỦY QUÁI<br><span>ĐÃ GỤC NGÃ</span></h2>
+    <p class="card-desc" id="resultDesc">Mặt biển trở lại yên bình. Chương tiếp theo của huyền thoại vẫn đang chờ.</p>
+
+    <div class="stats-grid">
+      <div class="stat stat-hero"><span>ĐIỂM</span><strong id="statScore">0</strong><em id="statRecord"></em></div>
+      <div class="stat"><span>THỜI GIAN</span><strong id="statTime">00:00</strong></div>
+      <div class="stat"><span>ĐỘ BỀN TÀU</span><strong id="statShip">0%</strong></div>
+      <div class="stat"><span>THỦY THỦ</span><strong id="statCrew">0/3</strong></div>
+      <div class="stat"><span>COMBO CAO NHẤT</span><strong id="statCombo">0</strong></div>
+    </div>
+
+    <div class="card-actions">
+      <button id="againBtn" type="button" class="btn btn-primary" aria-label="Play Again"><span>CHIẾN ĐẤU LẠI</span></button>
+      <button id="resultHomeBtn" type="button" class="btn btn-ghost">MÀN HÌNH CHÍNH</button>
+    </div>
+  </div>
+</section>
+
+<script src="game.js"></script>
+</body>
+</html>
