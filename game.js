@@ -28,6 +28,9 @@
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   const smoothstep = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
   const easeOut = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
+  function vibrate(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {}
+  }
 
   const _rgbCache = new Map();
   function hexRgb(hex) {
@@ -1086,6 +1089,7 @@
   }
 
   function showGameoverOverlay() {
+    document.body.classList.add('ui-hidden');
     const isNew = recordBest();
     const tip = game.wave < 3
       ? 'Giữ nút đỏ để bắn liên tục và di chuyển ngang qua lại — đạn quái vật bắn theo hướng cũ, chỉ cần đổi vị trí là tránh được.'
