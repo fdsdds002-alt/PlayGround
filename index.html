@@ -1,61 +1,83 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Đêm Vô Danh</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kurogane — Đêm Vô Danh</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<canvas id="particles"></canvas>
-<div id="app">
-<header>
-  <div class="brand"><span class="sigil">無</span><div><small>KUROGANE ARENA</small><strong>ĐÊM VÔ DANH</strong></div></div>
-  <div class="rank"><span>HẠNG</span><b>VÔ DANH · 2400</b></div>
-  <button class="icon-btn" id="mute">♫</button>
-</header>
-<main>
-<section class="left">
-  <div class="chapter"><span>CHƯƠNG I</span><b>THÀNH PHỐ SÁU CỔNG</b></div>
-  <div class="portrait">
-    <div class="moon"></div><div class="tower tower-a"></div><div class="tower tower-b"></div>
-    <div class="fighter" id="fighter">
-      <div class="cloak"></div><div class="head"><div class="mask"><i></i><i></i></div></div>
-      <div class="body"></div><div class="sword"></div>
-      <div class="eyes"></div>
+  <canvas id="game"></canvas>
+
+  <div id="ui">
+    <header class="topbar">
+      <div class="brand"><i></i><span>KUROGANE</span><b>ĐÊM VÔ DANH</b></div>
+      <div class="round">VÒNG <strong id="roundNum">I</strong><span id="enemyName">THỢ GIẾT — ONI-02</span></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Âm thanh">◖))</button>
+    </header>
+
+    <aside class="quest">
+      <small>NHIỆM VỤ</small>
+      <h3>VƯỢT ĐÊM VÔ DANH</h3>
+      <p id="objective">Đánh bại 1 Kẻ săn mồi</p>
+      <div class="progress"><i id="questBar"></i></div>
+      <em id="questCount">0 / 1</em>
+    </aside>
+
+    <div class="bossbar">
+      <span id="enemyTitle">ONI-02</span>
+      <div class="hp"><i id="enemyHp"></i></div>
+      <b id="enemyHpText">100</b>
+    </div>
+
+    <div class="playerhud">
+      <div class="portrait" id="portrait"><div class="eye left"></div><div class="eye right"></div></div>
+      <div class="stats">
+        <div class="name"><b id="playerName">Đấu sĩ vô danh</b><span>LV. 01</span></div>
+        <div class="hp player"><i id="playerHp"></i></div>
+        <div class="stamina"><i id="staminaBar"></i></div>
+        <div class="mask"><span>NỨT MẶT NẠ</span><div><i id="maskBar"></i></div><b id="maskText">0%</b></div>
+      </div>
+    </div>
+
+    <div class="skillrack">
+      <button id="skillQ" class="skill"><kbd>Q</kbd><span class="sigil">狐</span><small>ẢO ẢNH</small></button>
+      <button id="skillE" class="skill"><kbd>E</kbd><span class="sigil weapon">双</span><small>CẮT NHỊP</small></button>
+      <button id="skillR" class="skill ultimate"><kbd>R</kbd><span class="sigil ult">裂</span><small>LÕI MẶT NẠ</small></button>
+    </div>
+
+    <div id="toast"></div>
+
+    <section id="startScreen" class="panel show">
+      <div class="ornament">九尾</div>
+      <p class="kicker">THÀNH PHỐ NỔI KUROGANE</p>
+      <h1>ĐÊM <em>VÔ DANH</em></h1>
+      <p class="subtitle">Một mặt nạ. Một ký ức. Một quy luật được trao đổi.</p>
+      <div class="loadout">
+        <div class="loadout-card selected"><small>HỒ LY CHÍN ĐUÔI</small><strong>Ảo Ảnh Nghìn Gương</strong><span>Triệu hồi 4 phân thân, gây mù nhẹ</span></div>
+        <div class="loadout-card"><small>SONG ĐOẢN ĐAO</small><strong>Xoáy Lưỡi Kép</strong><span>Lướt sau lưng + chảy máu</span></div>
+      </div>
+      <button id="startBtn" class="primary">BƯỚC VÀO ĐẤM TRƯỜNG <b>↗</b></button>
+    </section>
+
+    <section id="gameOver" class="panel">
+      <p class="kicker">KÝ ỨC BỊ NUỐT CHỬNG</p>
+      <h1 id="endTitle">BẠN ĐÃ NGã</h1>
+      <p id="endText" class="subtitle">Mặt nạ không quên, nhưng nó đã quên tên bạn.</p>
+      <button id="retryBtn" class="primary">THỬ LẠI <b>↻</b></button>
+    </section>
+
+    <div class="touch left-touch">
+      <button data-key="ArrowLeft" aria-label="Trái">‹</button>
+      <button data-key="ArrowRight" aria-label="Phải">›</button>
+    </div>
+    <div class="touch right-touch">
+      <button data-action="light">斬</button>
+      <button data-action="heavy">重</button>
+      <button data-action="dash">滑</button>
     </div>
   </div>
-  <div class="nameplate"><div><small>ĐẤU SĨ</small><strong id="fighterName">KAGE / L</strong></div><span id="stanceName">TƯ THẾ BÍ ẨN</span></div>
-</section>
-<section class="right">
-  <div class="tabs"><button class="active" data-tab="mask">MẶT NẠ</button><button data-tab="weapon">VŨ KHÍ</button><button data-tab="gear">PHỤ KIỆN</button></div>
-  <div class="forge" id="forge">
-    <div class="current"><small>HỘN VỤC · LÕI ULTIMATE</small><h1 id="itemName">HỒ LY CHÍN ĐUÔI</h1><p id="itemDesc">Ảo Ảnh Nghìn Gương — Triệu hồi 4 phân thân đánh liên tiếp.</p></div>
-    <div class="cards" id="cards"></div>
-  </div>
-  <div class="stats">
-    <div><span>TÀN NHANH</span><b id="statAtk">86</b><i style="--v:86%"></i></div>
-    <div><span>PHÒNG THỦ</span><b id="statDef">62</b><i style="--v:62%"></i></div>
-    <div><span>LINH ĐỘNG</span><b id="statSpd">74</b><i style="--v:74%"></i></div>
-  </div>
-  <button id="enter" class="enter"><span>VÀO ĐẤU TRƯỜNG</span><b>ENTER</b></button>
-</section>
-</main>
-</div>
-<div id="arena" class="hidden">
-  <canvas id="game"></canvas>
-  <div class="hud">
-    <div class="playerHud"><span id="pName">KAGE</span><div class="hp"><i id="pHp"></i></div><div class="meter"><i id="pMeter"></i></div></div>
-    <div class="timer" id="timer">60</div>
-    <div class="enemyHud"><span id="eName">ONI THỦ</span><div class="hp"><i id="eHp"></i></div><div class="meter"><i id="eMeter"></i></div></div>
-  </div>
-  <div class="roundTitle" id="roundTitle"><small>ĐÊM VÔ DANH</small><strong>SỐNG SÓT</strong></div>
-  <div class="combatLog" id="combatLog">Đối thủ xuất hiện...</div>
-  <button id="leave" class="leave">×</button>
-  <div class="touch">
-    <div class="dpad"><button data-key="a">←</button><button data-key="d">→</button></div>
-    <div class="actions"><button data-act="block">ĐỠ</button><button data-act="dash">LƯỚT</button><button data-act="heavy">TRỌNG</button><button data-act="light">TẤN CÔNG</button></div>
-  </div>
-</div>
-<script src="game.js"></script>
+
+  <script src="game.js"></script>
 </body>
 </html>
