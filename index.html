@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vết Nứt — Kanto-X</title>
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="game-shell">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div class="top-left"><div class="zone" id="zone">KANTO-X // NGOẠI Ô</div><div class="chapter" id="chapter">Hồi I · TIA ĐẦU TIÊN</div></div>
+    <button id="pauseBtn" class="icon-btn">Ⅱ</button>
+  </div>
+  <div id="statusPanel"><div id="partnerName">VOLTCHIP</div><div class="bars"><div class="bar hp"><i id="hpBar"></i></div><div class="bar trust"><i id="trustBar"></i></div><div class="bar hunger"><i id="hungerBar"></i></div></div><div class="barlabels"><span id="hpText">HP 48/48</span><span id="trustText">Niềm tin 72</span></div></div>
+  <div id="objective"><span>◆</span><p id="objectiveText">Đến cổng bão điện</p></div>
+  <div id="party"><button class="slot active" data-slot="0"><b>01</b><span>Voltchip</span></button><button class="slot locked" data-slot="1"><b>02</b><span>Trống</span></button><button class="slot locked" data-slot="2"><b>03</b><span>Trống</span></button></div>
+  <div id="joystick"><div id="stick"></div></div>
+  <div id="actions"><button id="callBtn" class="action small"><span>GỌI</span></button><button id="skillBtn" class="action skill"><small>Q</small><span>TIA<br>ĐIỆN</span></button><button id="dashBtn" class="action small"><span>NÉ</span></button></div>
+  <div id="toast"></div>
+  <div id="prompt"></div>
+  <div id="startScreen" class="overlay visible"><div class="titlemark"><span>裂</span></div><h1>VẾT NỨT</h1><h2>KANTO-X</h2><p>Thế giới không còn Pokéball.<br>Chỉ còn niềm tin.</p><button id="startBtn">BẮT ĐẦU</button></div>
+  <div id="dialog" class="overlay"><div class="portrait" id="portrait">V</div><div class="dialogbox"><div class="speaker" id="speaker">VOLTCHIP</div><div class="dialogtext" id="dialogText"></div><button id="dialogNext">TIẾP ▸</button></div></div>
+  <div id="pauseMenu" class="overlay"><div class="menu"><h2>TẠM DỪNG</h2><button id="resumeBtn">TIẾP TỤC</button><button id="autoBtn">AUTO-TARGET: GẦN NHẤT</button><button id="resetBtn">CHƠI LẠI</button></div></div>
+  <div id="evolveMenu" class="overlay"><div class="evolve"><h2>CHỌN NHánh TIẾN HÓA</h2><button class="evolveLight" data-evolve="Lumivolt">ÁNH SÁNG<br><b>LUMIVOLT</b><small>Điện / Tiên · bảo hộ & hồi phục</small></button><button class="evolveDark" data-evolve="Arcspark">BÓNG TỐI<br><b>ARCSPARK</b><small>Điện / Bóng tối · sét mạnh & sát thương</small></button></div></div>
+</div>
+<script src="game.js"></script>
+</body></html>
