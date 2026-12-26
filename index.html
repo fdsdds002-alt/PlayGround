@@ -8,7 +8,7 @@
   <canvas id="game" width="1280" height="720"></canvas>
   <div id="hud">
     <div class="top-left"><div class="zone" id="zone">KANTO-X // NGOẠI Ô</div><div class="chapter" id="chapter">Hồi I · TIA ĐẦU TIÊN</div></div>
-    <button id="pauseBtn" class="icon-btn">Ⅱ</button>
+    <button id="codexBtn" class="icon-btn book">▤</button><button id="pauseBtn" class="icon-btn">Ⅱ</button>
   </div>
   <div id="statusPanel"><div id="partnerName">VOLTCHIP</div><div class="bars"><div class="bar hp"><i id="hpBar"></i></div><div class="bar trust"><i id="trustBar"></i></div><div class="bar hunger"><i id="hungerBar"></i></div></div><div class="barlabels"><span id="hpText">HP 48/48</span><span id="trustText">Niềm tin 72</span></div></div>
   <div id="objective"><span>◆</span><p id="objectiveText">Đến cổng bão điện</p></div>
@@ -21,6 +21,8 @@
   <div id="dialog" class="overlay"><div class="portrait" id="portrait">V</div><div class="dialogbox"><div class="speaker" id="speaker">VOLTCHIP</div><div class="dialogtext" id="dialogText"></div><button id="dialogNext">TIẾP ▸</button></div></div>
   <div id="pauseMenu" class="overlay"><div class="menu"><h2>TẠM DỪNG</h2><button id="resumeBtn">TIẾP TỤC</button><button id="autoBtn">AUTO-TARGET: GẦN NHẤT</button><button id="resetBtn">CHƠI LẠI</button></div></div>
   <div id="evolveMenu" class="overlay"><div class="evolve"><h2>CHỌN NHánh TIẾN HÓA</h2><button class="evolveLight" data-evolve="Lumivolt">ÁNH SÁNG<br><b>LUMIVOLT</b><small>Điện / Tiên · bảo hộ & hồi phục</small></button><button class="evolveDark" data-evolve="Arcspark">BÓNG TỐI<br><b>ARCSPARK</b><small>Điện / Bóng tối · sét mạnh & sát thương</small></button></div></div>
+  <div id="codexMenu" class="overlay"><div class="codex"><div class="codexHead"><div><small>ĐIỂM DỮ LIỆU</small><h2>CODEX KANTO-X</h2></div><button id="codexClose" aria-label="Đóng Codex">×</button></div><div class="codexTabs"><button class="active" data-tab="pokemon">POKÉMON</button><button data-tab="evolution">TIẾN HÓA</button><button data-tab="boss">BOSS</button><button data-tab="journey">HÀNH TRÌNH</button></div><div id="codexContent" class="codexContent"></div></div></div>
+  <div id="endingMenu" class="overlay"><div class="ending"><small>TWIST CUỐI CÙNG</small><h2>LÒ PHẢN ỨNG XANH</h2><p>Lò đang lấy sinh lực của Pokémon huyền thoại bị nhốt. Ánh sáng và bóng tối đều phải trả giá.</p><button id="endingLight"><b>TẮT LÒ</b><span>Giải phóng huyền thoại · Chấp nhận bóng tối</span></button><button id="endingSacrifice"><b>HY SINH ĐỒNG HÀNH</b><span>Giữ ánh sáng · Tiễn Pokémon gắn bó nhất</span></button></div></div>
 </div>
 <script src="game.js"></script>
 </body></html>
